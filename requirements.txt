@@ -4,4 +4,4 @@ numpy >= 1.26.0
 pandas >= 2.2.0
 cvxpy >= 1.5.0
 python-dateutil >= 2.9.0
-openai
+nltk >= 3.8.0
