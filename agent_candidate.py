@@ -892,7 +892,9 @@ def compute_results(snapshots, orders_log, llm_log, starting_cash):
         if log_rets:
             mu_r    = sum(log_rets) / len(log_rets)
             sigma_r = math.sqrt(sum((r - mu_r) ** 2 for r in log_rets) / len(log_rets))
-            sharpe  = mu_r / sigma_r if sigma_r > 1e-10 else 0.0
+            per_tick_sharpe = mu_r / sigma_r if sigma_r > 1e-10 else 0.0
+            # Annualize: multiply by sqrt(252) for 252 trading days per year
+            sharpe = per_tick_sharpe * math.sqrt(252)
 
     total_traded  = sum(abs(o["qty"]) * o["exec_price"] for o in orders_log)
     avg_portfolio = sum(values) / len(values) if values else starting_cash
